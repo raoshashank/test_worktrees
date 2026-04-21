@@ -12,7 +12,7 @@ def complete_task(task_id):
         if task["id"] == task_id:
             task["done"] = True
             return task
-    return None
+    raise ValueError(f"Task not found: {task_id}")
 
 def list_tasks():
     return tasks
