@@ -2,10 +2,13 @@
 
 tasks = []
 
-def add_task(title):
-    task = {"id": len(tasks) + 1, "title": title, "done": False}
+def add_task(title, priority="normal"):
+    task = {"id": len(tasks) + 1, "title": title, "done": False, "priority": priority}
     tasks.append(task)
     return task
+
+def high_priority_tasks():
+    return [t for t in tasks if t.get("priority") == "high" and not t["done"]]
 
 def complete_task(task_id):
     for task in tasks:
